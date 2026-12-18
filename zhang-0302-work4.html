@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="花间集鲜花绿植商城，精选鲜花与绿植。">
+  <title>花间集｜鲜花绿植商城</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">花间集 <small>FLOWER & GREEN LIFE</small></div>
+    <div class="top-note">把自然与美好，送到你身边</div>
+    <a class="cart-link" href="#cart">🛒 购物车 <span id="cart-count">0</span></a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">FLOWERS MAKE LIFE BETTER</p>
+      <h1>让每一天，都有花的陪伴</h1>
+      <p class="hero-text">精选鲜花、绿植与自然好物。<br>为生活添一抹清新，为心意选一份表达。</p>
+      <a class="hero-link" href="#goods">逛逛本周精选</a>
+    </div>
+    <div class="hero-icon">💐</div>
+  </section>
+
+  <section class="clock-order-grid">
+    <div class="panel">
+      <h2>⏰ 实时时钟</h2>
+      <div class="clock" aria-label="模拟时钟">
+        <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i>
+        <i class="num n3">3</i><i class="num n4">4</i><i class="num n5">5</i>
+        <i class="num n6">6</i><i class="num n7">7</i><i class="num n8">8</i>
+        <i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+        <span class="hand hour" id="hour-hand"></span>
+        <span class="hand minute" id="minute-hand"></span>
+        <span class="hand second" id="second-hand"></span>
+        <span class="pin"></span>
+      </div>
+      <div class="digital" id="digital-time">00:00:00</div>
+      <div class="date" id="today-date">正在获取日期…</div>
+      <div class="time-rule" id="time-promo">正在判断当前专属优惠…</div>
+    </div>
+
+    <div class="panel" id="cart">
+      <h2>🛍️ 我的购物车</h2>
+      <div class="cart-items" id="cart-items">购物车还是空的，去挑选喜欢的商品吧。</div>
+      <div class="summary">
+        <div><p>商品总额</p><b id="subtotal">¥0.00</b></div>
+        <div><p>配送费</p><b id="delivery">¥0.00</b></div>
+        <div><p>金额优惠</p><b id="amount-discount">-¥0.00</b></div>
+        <div><p>时间优惠</p><b id="time-discount">-¥0.00</b></div>
+        <div class="pay-total"><p>应付金额</p><b id="total">¥0.00</b></div>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">模拟提交订单</button>
+      <p class="message" id="message" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="goods">
+    <div class="goods-heading">
+      <div><h2>本周精选</h2><p>三款人气花植，为日常增添仪式感</p></div>
+      <p>精选好物 · 自然生活</p>
+    </div>
+    <div class="goods-grid">
+      <article class="goods-card">
+        <div class="goods-picture"><i>人气推荐</i>🌹</div>
+        <h3>红玫瑰鲜花束</h3>
+        <p class="goods-desc">精选新鲜玫瑰，适合告白、纪念日与日常惊喜。</p>
+        <div class="goods-price">¥39.00</div>
+        <button onclick="addToCart(1)">加入购物车</button>
+      </article>
+      <article class="goods-card">
+        <div class="goods-picture"><i>清新绿意</i>🪴</div>
+        <h3>治愈系桌面盆栽</h3>
+        <p class="goods-desc">小巧易打理，为书桌和房间带来一份绿色。</p>
+        <div class="goods-price">¥28.00</div>
+        <button onclick="addToCart(2)">加入购物车</button>
+      </article>
+      <article class="goods-card">
+        <div class="goods-picture"><i>浪漫心意</i>🌻</div>
+        <h3>阳光向日葵花束</h3>
+        <p class="goods-desc">明亮温暖的花束，把阳光和好心情送给重要的人。</p>
+        <div class="goods-price">¥49.00</div>
+        <button onclick="addToCart(3)">加入购物车</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel rules">
+    <h2>🎁 专属优惠说明</h2>
+    <div class="rules-grid">
+      <div><b>上午花漾时段</b><p>09:00–11:00 下单，立减 ¥6</p></div>
+      <div><b>晚间花漾时段</b><p>18:00–20:00 下单，立减 ¥4</p></div>
+      <div><b>满额立减</b><p>商品总额满 ¥99，立减 ¥10</p></div>
+    </div>
+    <p class="note">配送规则：商品总额不足 ¥59，按原价结算且免配送费；满 ¥59 不足 ¥99，加收 ¥6 配送费；满 ¥99 立减 ¥10 且免配送费。最终应付金额 = 商品总额 + 配送费 − 金额优惠 − 时间优惠。此网页为课程作业演示，不涉及真实支付。</p>
+  </section>
+  <footer class="footer">花间集鲜花绿植商城 · 学号末位：2 · 个性化线上商城与购物车结算</footer>
+</div>
+
+<script>
+const products = [
+  { id: 1, name: "红玫瑰鲜花束", price: 39 },
+  { id: 2, name: "治愈系桌面盆栽", price: 28 },
+  { id: 3, name: "阳光向日葵花束", price: 49 }
+];
+const cart = {};
+
+function money(value) {
+  return "¥" + value.toFixed(2);
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  document.getElementById("message").textContent = "已加入购物车！";
+  renderCart();
+}
+
+function removeFromCart(id) {
+  if (!cart[id]) return;
+  cart[id]--;
+  if (cart[id] <= 0) delete cart[id];
+  document.getElementById("message").textContent = "已移除一件商品。";
+  renderCart();
+}
+
+function getTimeDiscount(date) {
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  if (minutes >= 9 * 60 && minutes < 11 * 60) return 6;
+  if (minutes >= 18 * 60 && minutes < 20 * 60) return 4;
+  return 0;
+}
+
+function renderCart() {
+  const container = document.getElementById("cart-items");
+  const entries = products.filter(p => cart[p.id] > 0);
+  let count = 0;
+  let subtotal = 0;
+
+  if (entries.length === 0) {
+    container.textContent = "购物车还是空的，去挑选喜欢的商品吧。";
+  } else {
+    container.innerHTML = "";
+    entries.forEach(product => {
+      const quantity = cart[product.id];
+      const itemTotal = quantity * product.price;
+      count += quantity;
+      subtotal += itemTotal;
+      const row = document.createElement("div");
+      row.className = "cart-row";
+      const name = document.createElement("p");
+      name.textContent = product.name + " × " + quantity;
+      const price = document.createElement("b");
+      price.textContent = money(itemTotal);
+      const remove = document.createElement("button");
+      remove.textContent = "移除";
+      remove.addEventListener("click", () => removeFromCart(product.id));
+      row.append(name, price, remove);
+      container.appendChild(row);
+    });
+  }
+
+  const now = new Date();
+  const timeDiscount = subtotal > 0 ? Math.min(getTimeDiscount(now), subtotal) : 0;
+  const delivery = subtotal >= 59 && subtotal < 99 ? 6 : 0;
+  const amountDiscount = subtotal >= 99 ? 10 : 0;
+  const total = Math.max(0, subtotal + delivery - amountDiscount - timeDiscount);
+
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("subtotal").textContent = money(subtotal);
+  document.getElementById("delivery").textContent = money(delivery);
+  document.getElementById("amount-discount").textContent = "-" + money(amountDiscount);
+  document.getElementById("time-discount").textContent = "-" + money(timeDiscount);
+  document.getElementById("total").textContent = money(total);
+}
+
+function checkout() {
+  const hasItems = products.some(p => cart[p.id] > 0);
+  const message = document.getElementById("message");
+  message.textContent = hasItems
+    ? "订单演示成功！本页面不进行真实扣款。"
+    : "购物车为空，请先添加商品。";
+}
+
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours();
+  const m = now.getMinutes();
+  const s = now.getSeconds();
+
+  document.getElementById("digital-time").textContent =
+    [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+  document.getElementById("today-date").textContent =
+    now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日";
+
+  document.getElementById("hour-hand").style.transform =
+    `translateX(-50%) rotate(${(h % 12) * 30 + m * 0.5}deg)`;
+  document.getElementById("minute-hand").style.transform =
+    `translateX(-50%) rotate(${m * 6 + s * 0.1}deg)`;
+  document.getElementById("second-hand").style.transform =
+    `translateX(-50%) rotate(${s * 6}deg)`;
+
+  const discount = getTimeDiscount(now);
+  const promo = document.getElementById("time-promo");
+  if (discount === 6) promo.textContent = "🎉 当前处于 09:00–11:00 优惠时段，下单立减 ¥6";
+  else if (discount === 4) promo.textContent = "🌙 当前处于 18:00–20:00 优惠时段，下单立减 ¥4";
+  else promo.textContent = "🌷 专属优惠：09:00–11:00 减 ¥6；18:00–20:00 减 ¥4";
+  renderCart();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
